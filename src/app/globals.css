@@ -144,6 +144,7 @@ h4,
   font-weight: 700;
   color: inherit;
   text-wrap: balance;
+  overflow-wrap: break-word; /* last resort only: breaks a word solely when it cannot fit a line */
 }
 
 .h-hero {
@@ -153,7 +154,8 @@ h4,
   font-weight: 800;
 }
 .h1 {
-  font-size: var(--fs-h1);
+  /* width cap keeps the longest single words ("organisations", "maintenance") inside a 320px column */
+  font-size: min(var(--fs-h1), 8.4vw);
   line-height: 0.98;
   letter-spacing: -0.03em;
   font-weight: 800;
@@ -298,8 +300,12 @@ h4,
 }
 
 /* Subtle grain on dark sections */
-.grain {
+/* :where() gives this zero specificity: it only supplies a containing block for the noise layer,
+   and never overrides a component's own positioning (e.g. a fixed overlay or absolute drawer). */
+:where(.grain) {
   position: relative;
+}
+.grain {
   isolation: isolate;
 }
 .grain::after {
@@ -581,4 +587,11 @@ h4,
 
 html.lenis {
   scroll-behavior: auto;
+}
+
+/* AOS fade-left/right start translated sideways; clip them here so the document never gets wider
+   than the screen (mobile browsers would otherwise zoom the whole page out). clip, unlike hidden,
+   creates no scroll container, so position: sticky keeps working. */
+main {
+  overflow-x: clip;
 }

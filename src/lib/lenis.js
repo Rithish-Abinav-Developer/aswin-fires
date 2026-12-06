@@ -7,9 +7,33 @@ export const setLenis = (lenis) => {
 };
 export const getLenis = () => instance;
 
-/** Freeze page scrolling while an overlay (modal, mobile menu) is open. */
-export const pauseScroll = () => instance?.stop();
-export const resumeScroll = () => instance?.start();
+/**
+ * Page scroll lock for overlays (modal, mobile drawer). Counted, so nested/overlapping overlays
+ * can't unlock each other early. Stops Lenis and locks native scrolling (body overflow propagates
+ * to the viewport), compensating for the scrollbar width so the page doesn't shift.
+ */
+let locks = 0;
+let saved = null;
+export function lockScroll() {
+  locks += 1;
+  if (locks > 1) return;
+  const body = document.body;
+  const sbw = window.innerWidth - document.documentElement.clientWidth;
+  saved = { overflow: body.style.overflow, paddingRight: body.style.paddingRight };
+  body.style.overflow = "hidden";
+  if (sbw > 0) body.style.paddingRight = `${sbw}px`;
+  instance?.stop();
+}
+export function unlockScroll() {
+  if (locks === 0) return;
+  locks -= 1;
+  if (locks > 0) return;
+  const body = document.body;
+  body.style.overflow = saved?.overflow ?? "";
+  body.style.paddingRight = saved?.paddingRight ?? "";
+  saved = null;
+  instance?.start();
+}
 
 /**
  * Scroll to a pixel offset, element or selector. Element targets respect the root

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu } from "lucide-react";
@@ -21,6 +21,18 @@ export default function Navbar() {
   const [menu, setMenu] = useState(null); // "solutions" | "industries" | null
   const [mobileOpen, setMobileOpen] = useState(false);
   const closeTimer = useRef();
+  const burgerRef = useRef(null);
+  const closeMobile = useCallback(() => setMobileOpen(false), []);
+
+  // The drawer only exists below the desktop breakpoint: close it if the window grows past it,
+  // so its scroll lock can't outlive it.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const mq = window.matchMedia("(min-width: 1280px)");
+    const onChange = (e) => e.matches && setMobileOpen(false);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, [mobileOpen]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 80);
@@ -99,13 +111,21 @@ export default function Navbar() {
 
           <div className={styles.actions}>
             <Button href="/get-a-quote" label="Get a Quote" className={styles.quote} />
-            <button type="button" className={styles.burger} aria-label="Open menu" aria-expanded={mobileOpen} onClick={() => setMobileOpen(true)}>
+            <button
+              ref={burgerRef}
+              type="button"
+              className={styles.burger}
+              aria-label="Open menu"
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-menu"
+              onClick={() => setMobileOpen(true)}
+            >
               <Menu size={26} />
             </button>
           </div>
         </nav>
       </header>
-      <MobileMenu open={mobileOpen} onClose={() => setMobileOpen(false)} pathname={pathname} />
+      <MobileMenu open={mobileOpen} onClose={closeMobile} pathname={pathname} returnFocusRef={burgerRef} />
     </>
   );
 }

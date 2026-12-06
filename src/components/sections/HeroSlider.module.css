@@ -61,7 +61,7 @@
   max-width: min(100%, 15ch);
   /* sized so the widest words ("protection", "engineered") fit a phone column */
   /* also capped by viewport height so short laptop screens keep breathing room */
-  font-size: clamp(2.1rem, min(1.2rem + 4.2vw, 9.5vh), 5.5rem);
+  font-size: clamp(1.75rem, min(1.2rem + 4.2vw, 9.5vh, 8.8vw), 5.5rem);
   line-height: 1;
 }
 .line {

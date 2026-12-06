@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import styles from "./Modal.module.css";
-import { pauseScroll, resumeScroll, scrollToTarget } from "@/lib/lenis";
+import { lockScroll, unlockScroll } from "@/lib/lenis";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), iframe, input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
@@ -19,13 +19,7 @@ export default function Modal({ open, onClose, label, size = "lg", children }) {
   useEffect(() => {
     if (!open) return;
     const previouslyFocused = document.activeElement;
-    const scrollY = window.scrollY;
-    const body = document.body;
-    const prev = { overflow: body.style.overflow, paddingRight: body.style.paddingRight };
-    const sbw = window.innerWidth - document.documentElement.clientWidth;
-    body.style.overflow = "hidden";
-    if (sbw > 0) body.style.paddingRight = `${sbw}px`;
-    pauseScroll();
+    lockScroll();
 
     const panel = panelRef.current;
     requestAnimationFrame(() => panel?.querySelector("[data-autofocus]")?.focus() || panel?.focus());
@@ -52,10 +46,7 @@ export default function Modal({ open, onClose, label, size = "lg", children }) {
     document.addEventListener("keydown", onKey);
     return () => {
       document.removeEventListener("keydown", onKey);
-      body.style.overflow = prev.overflow;
-      body.style.paddingRight = prev.paddingRight;
-      resumeScroll();
-      scrollToTarget(scrollY, { immediate: true });
+      unlockScroll();
       previouslyFocused?.focus?.({ preventScroll: true });
     };
   }, [open, onClose]);
