@@ -1,0 +1,128 @@
+.gallery {
+  background: var(--dark-solid);
+  color: var(--white);
+}
+.stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-height: 68vh;
+  width: 100%;
+  overflow: hidden;
+}
+.blur {
+  object-fit: cover;
+  filter: blur(28px) brightness(0.45);
+  transform: scale(1.2);
+}
+.main {
+  object-fit: contain;
+  animation: fadeIn 0.6s var(--ease);
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+.nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: var(--white);
+  border: 1px solid var(--w-15);
+  transition: background-color 0.3s;
+}
+.nav:hover {
+  background: var(--accent);
+}
+.prev {
+  left: 1rem;
+}
+.next {
+  right: 1rem;
+}
+.caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2.5rem 1.25rem 1rem;
+  font-size: 0.85rem;
+  color: var(--w-70);
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.6), transparent);
+  display: flex;
+  gap: 1rem;
+}
+.caption span {
+  color: var(--white);
+  font-weight: 600;
+  flex: none;
+}
+.caption em {
+  font-style: normal;
+  color: var(--w-55);
+}
+.thumbs {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.thumbs::-webkit-scrollbar {
+  display: none;
+}
+.thumb {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 84px;
+  height: 60px;
+  border-radius: 3px;
+  overflow: hidden;
+  opacity: 0.5;
+  outline: 2px solid transparent;
+  transition: opacity 0.3s, outline-color 0.3s;
+}
+.thumb:hover {
+  opacity: 0.85;
+}
+.on {
+  opacity: 1;
+  outline-color: var(--accent);
+  outline-offset: -2px;
+}
+.thumbImg {
+  object-fit: cover;
+}
+/* Fill mode: stage takes all height left above the thumbnail strip */
+@media (min-width: 1024px) {
+  .fill {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .fill .stage {
+    flex: 1;
+    aspect-ratio: auto;
+    max-height: none;
+    min-height: 0;
+  }
+  .fill .thumbs {
+    flex: none;
+  }
+}
+@media (max-width: 760px) {
+  .stage {
+    aspect-ratio: 4 / 3;
+  }
+  .caption {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+}

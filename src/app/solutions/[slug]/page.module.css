@@ -1,0 +1,4 @@
+.placeholder {
+  min-height: min(78svh, 760px);
+  background: var(--dark-solid);
+}

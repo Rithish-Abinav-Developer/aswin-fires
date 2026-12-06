@@ -1,0 +1,41 @@
+import Image from "next/image";
+import Marquee from "@/components/ui/Marquee";
+import { trustLogos } from "@/data/clients";
+import styles from "./TrustStrip.module.css";
+
+/** Label + infinite client-logo marquee (all logos from "client logos"). */
+export default function TrustStrip({ label }) {
+  const half = Math.ceil(trustLogos.length / 2);
+  return (
+    <section id="after-hero" className={styles.strip} aria-label={label}>
+      <div className={`container ${styles.head}`}>
+        <p className="eyebrow" data-aos="fade-up">
+          {label}
+        </p>
+        <span className={styles.count} data-aos="fade-up" data-aos-delay="100">
+          60+ organisations · 20 sectors · 9+ states
+        </span>
+      </div>
+      <div className={styles.rows}>
+        <Marquee duration={90} label="Client logos">
+          {trustLogos.slice(0, half).map((l) => (
+            <Tile key={l.logo} logo={l} />
+          ))}
+        </Marquee>
+        <Marquee duration={100} reverse>
+          {trustLogos.slice(half).map((l) => (
+            <Tile key={l.logo} logo={l} />
+          ))}
+        </Marquee>
+      </div>
+    </section>
+  );
+}
+
+function Tile({ logo }) {
+  return (
+    <div className={styles.tile}>
+      <Image src={logo.logo} alt={logo.name} fill sizes="180px" className={styles.logo} />
+    </div>
+  );
+}

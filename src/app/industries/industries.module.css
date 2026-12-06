@@ -1,0 +1,132 @@
+.index {
+  position: sticky;
+  top: 76px;
+  z-index: 50;
+  background: var(--white);
+  border-bottom: 1px solid var(--b-10);
+}
+.index ul {
+  display: flex;
+  gap: 0.25rem 1.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  white-space: nowrap;
+}
+.index a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 52px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--b-60);
+  transition: color 0.3s;
+}
+.index a span {
+  color: var(--accent);
+  font-size: 0.72rem;
+}
+.index a:hover {
+  color: var(--dark);
+}
+.industry {
+  /* added to the root scroll-padding (header); clears the sticky index bar */
+  scroll-margin-top: 3.5rem;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+}
+.flip {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+.flip .media {
+  order: 2;
+}
+.media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--dark-solid);
+}
+.flip .media {
+  aspect-ratio: 4 / 4.2;
+}
+.img {
+  object-fit: cover;
+}
+.badge {
+  position: absolute;
+  left: 1.25rem;
+  bottom: 1.25rem;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--white);
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+.body :global(.lead) {
+  color: var(--b-60);
+  max-width: 40rem;
+}
+:global(.section--dark) .body :global(.lead) {
+  color: var(--w-70);
+}
+.label {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--b-60);
+  margin-bottom: 0.85rem;
+}
+:global(.section--dark) .label {
+  color: var(--w-55);
+}
+.clients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.clients li {
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--dark);
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 0.95rem;
+  border: 1px solid var(--b-10);
+}
+.link {
+  align-self: flex-start;
+  min-height: 44px;
+  color: var(--accent);
+}
+:global(.section--dark) .link {
+  color: var(--white);
+}
+@media (max-width: 960px) {
+  .grid,
+  .flip {
+    grid-template-columns: 1fr;
+  }
+  .flip .media {
+    order: 0;
+  }
+  .media,
+  .flip .media {
+    aspect-ratio: 16 / 10;
+  }
+}

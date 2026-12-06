@@ -1,0 +1,21 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 62rem;
+  margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+}
+.center {
+  align-items: center;
+  text-align: center;
+  margin-inline: auto;
+}
+.heading {
+  max-width: 18ch;
+}
+.center .heading {
+  max-width: 20ch;
+}
+.intro {
+  max-width: 46rem;
+}

@@ -1,0 +1,18 @@
+.nav {
+  font-size: 0.85rem;
+  color: var(--w-70);
+}
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.item span[aria-current] {
+  color: var(--white);
+}

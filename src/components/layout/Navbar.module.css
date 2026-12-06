@@ -1,0 +1,124 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 500;
+  color: var(--white);
+  transition: background-color 0.45s var(--ease), backdrop-filter 0.45s, box-shadow 0.45s;
+}
+.solid {
+  background: rgba(0, 0, 0, 0.83);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 1px 0 var(--w-10);
+}
+.nav {
+  max-width: calc(var(--maxw) + 5rem);
+  margin-inline: auto;
+  height: 76px;
+  padding-inline: clamp(1rem, 2.5vw, 2.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.logo {
+  flex: none;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.links {
+  display: none;
+  align-items: center;
+  gap: clamp(0.9rem, 1.25vw, 1.6rem);
+  height: 100%;
+}
+.links > li {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+.hasMenu {
+  position: static;
+  gap: 0.1rem;
+}
+.link {
+  position: relative;
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
+  padding-block: 0.5rem;
+  color: var(--w-70);
+  transition: color 0.3s;
+}
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s var(--ease);
+}
+@media (hover: hover) {
+  .link:hover {
+    color: var(--white);
+  }
+  .link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+.active {
+  color: var(--white);
+}
+.active::after {
+  transform: scaleX(1);
+}
+.caret {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 32px;
+  color: var(--w-70);
+}
+.caret svg {
+  transition: transform 0.35s var(--ease);
+}
+.flip {
+  transform: rotate(180deg);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.quote {
+  min-height: 46px !important;
+  padding: 0.7rem 1.3rem !important;
+  font-size: 0.88rem !important;
+}
+.burger {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--w-30);
+}
+@media (min-width: 1280px) {
+  .links {
+    display: flex;
+  }
+  .burger {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .quote {
+    display: none !important;
+  }
+}

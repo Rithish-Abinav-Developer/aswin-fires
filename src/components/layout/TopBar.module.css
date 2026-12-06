@@ -1,0 +1,44 @@
+.bar {
+  display: none;
+  font-size: 0.8rem;
+  color: var(--w-70);
+  border-bottom: 1px solid var(--w-10);
+  max-height: 44px;
+  overflow: hidden;
+  transition: max-height 0.45s var(--ease), opacity 0.3s, border-color 0.3s;
+}
+@media (min-width: 1024px) {
+  .bar {
+    display: block;
+  }
+}
+.hidden {
+  max-height: 0;
+  opacity: 0;
+  border-color: transparent;
+}
+.inner {
+  max-width: calc(var(--maxw) + 5rem);
+  margin-inline: auto;
+  padding: 0.6rem clamp(1rem, 2.5vw, 2.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.items {
+  display: flex;
+  gap: 2rem;
+}
+.items a,
+.items span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.items a:hover {
+  color: var(--white);
+}
+.survey {
+  color: var(--white);
+}

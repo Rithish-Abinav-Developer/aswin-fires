@@ -1,0 +1,146 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+.card {
+  padding: 1.5rem;
+  gap: 0.7rem;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: rgba(217, 29, 29, 0.08);
+  color: var(--accent);
+}
+.dark .icon {
+  background: var(--accent);
+  color: var(--white);
+}
+.year {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--b-15);
+}
+.dark .year {
+  color: var(--w-30);
+}
+.kind {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--b-60);
+}
+.dark .kind {
+  color: var(--w-55);
+}
+.title {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1.25;
+  flex: 1;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--b-10);
+  margin-top: 0.5rem;
+}
+.dark .actions {
+  border-color: var(--w-10);
+}
+.view {
+  color: var(--accent);
+  font-size: 0.9rem;
+  min-height: 44px;
+}
+.dark .view {
+  color: var(--white);
+}
+.preview {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--b-15);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+.dark .preview {
+  border-color: var(--w-15);
+}
+.preview:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--white);
+}
+.docHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 4.5rem 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--b-10);
+}
+.docTitle {
+  font-family: var(--font-head);
+  font-weight: 700;
+}
+.frame {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: var(--b-05);
+}
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    padding: 1.15rem 1.25rem;
+    gap: 0.4rem;
+  }
+  .top {
+    margin-bottom: 0.4rem;
+    align-items: center;
+  }
+  .icon {
+    width: 44px;
+    height: 44px;
+  }
+  .actions {
+    padding-top: 0.6rem;
+    margin-top: 0.25rem;
+  }
+  .docHead a {
+    display: none;
+  }
+}

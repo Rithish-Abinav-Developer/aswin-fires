@@ -1,0 +1,27 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 1.5rem;
+}
+.item {
+  padding: 2rem;
+  border-top: 3px solid var(--accent);
+  background: var(--b-05);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.quote {
+  font-family: var(--font-head);
+  font-size: var(--fs-h3);
+  line-height: 1.35;
+}
+.who {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+  color: var(--b-60);
+}
+.who strong {
+  color: var(--dark);
+}

@@ -1,0 +1,56 @@
+.wrap {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  background: var(--dark-solid);
+  color: var(--white);
+  overflow: hidden;
+}
+.inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding-top: calc(var(--header-h) + 5rem);
+  padding-bottom: 6rem;
+}
+.badge {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pop 0.8s var(--ease) both;
+}
+@keyframes pop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+.text {
+  max-width: 40rem;
+  color: var(--w-70);
+}
+.text a {
+  color: var(--white);
+}
+.ghost {
+  position: absolute;
+  right: -2vw;
+  bottom: -0.15em;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: clamp(6rem, 26vw, 26rem);
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--w-10);
+  pointer-events: none;
+  user-select: none;
+}

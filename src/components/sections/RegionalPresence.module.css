@@ -1,0 +1,62 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--w-10);
+  border: 1px solid var(--w-10);
+}
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--dark-solid);
+  min-height: 170px;
+  transition: background-color 0.5s var(--ease);
+}
+@media (hover: hover) {
+  .card:hover {
+    background: var(--accent);
+  }
+  .card:hover .num {
+    color: var(--w-30);
+  }
+  .card:hover .state svg {
+    color: var(--white);
+  }
+}
+.num {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--w-55);
+}
+.state {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+  line-height: 1.1;
+  margin-top: auto;
+}
+.state svg {
+  color: var(--accent);
+  flex: none;
+}
+.cities {
+  color: var(--w-70);
+  font-size: 0.92rem;
+}
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

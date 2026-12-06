@@ -1,0 +1,238 @@
+.who {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.lede {
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: clamp(1.3rem, 2.2vw, 1.85rem);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+.chipsHead {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 1rem 0 0.9rem;
+}
+.stateChip {
+  padding: 0.55rem 1rem;
+  font-size: 0.88rem;
+}
+
+/* MD message */
+.md {
+  align-items: center;
+}
+.portraitCol {
+  display: flex;
+  justify-content: center;
+}
+.portraitFrame {
+  position: relative;
+  width: min(100%, 440px);
+}
+.portraitFrame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate(18px, 18px);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+}
+.portrait {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--accent);
+}
+.portraitImg {
+  object-fit: cover;
+}
+.monogram {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.18), transparent 60%), var(--accent);
+}
+.monogram span {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: clamp(6rem, 14vw, 11rem);
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--white);
+}
+.quoteCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+.quote {
+  position: relative;
+}
+.mark {
+  position: absolute;
+  top: -0.1em;
+  left: -0.08em;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: clamp(8rem, 16vw, 14rem);
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0.9;
+  pointer-events: none;
+}
+.quote p {
+  position: relative;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2.8vw, 2.5rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  padding-top: clamp(4rem, 7vw, 6rem);
+}
+.sign {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--w-15);
+}
+.sign cite {
+  font-style: normal;
+  color: var(--w-70);
+}
+.sign strong {
+  color: var(--white);
+  font-family: var(--font-head);
+  font-size: 1.2rem;
+}
+
+/* Vision / mission */
+.vm {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: clamp(4rem, 9vw, 8rem) clamp(1.25rem, 6vw, 6rem);
+  min-height: clamp(380px, 45vw, 560px);
+  justify-content: flex-end;
+}
+.vision {
+  background: var(--accent);
+  color: var(--white);
+}
+.vision :global(.eyebrow) {
+  color: var(--white);
+}
+.vision :global(.eyebrow)::before {
+  background: var(--white);
+}
+.mission {
+  background: var(--dark-solid);
+  color: var(--white);
+}
+.mission :global(.eyebrow) {
+  color: var(--white);
+}
+.vmText {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.8vw, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+/* Values */
+.values {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+.value {
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  gap: 0.75rem;
+  min-height: 300px;
+}
+.vNum {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  line-height: 1;
+  color: var(--accent);
+  margin-bottom: auto;
+  padding-bottom: 2rem;
+}
+
+/* Team */
+.team {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 1.25rem;
+}
+.teamImg {
+  aspect-ratio: 4 / 5;
+}
+.teamBody {
+  padding: 1.25rem;
+}
+
+.badges {
+  margin-bottom: 2rem;
+}
+
+/* Standards */
+.standards {
+  margin-top: clamp(4rem, 8vw, 6rem);
+}
+.stdHead {
+  margin-bottom: 1.75rem;
+}
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.pill {
+  padding: 1rem 1.75rem;
+  border: 1px solid var(--w-30);
+  border-radius: 999px;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(1.05rem, 2vw, 1.6rem);
+  line-height: 1.2;
+  transition: background-color 0.4s, border-color 0.4s;
+}
+@media (hover: hover) {
+  .pill:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+}
+
+@media (max-width: 1024px) {
+  .values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .vm {
+    grid-template-columns: 1fr;
+  }
+  .values {
+    grid-template-columns: 1fr;
+  }
+  .value {
+    min-height: 0;
+  }
+  .portraitFrame {
+    width: calc(100% - 18px);
+  }
+}

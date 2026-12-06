@@ -1,0 +1,137 @@
+.panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  background: rgba(0, 0, 0, 0.83);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--w-10);
+  border-bottom: 1px solid var(--w-10);
+  animation: drop 0.4s var(--ease);
+}
+.panel[hidden] {
+  display: none;
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+.inner {
+  max-width: calc(var(--maxw) + 5rem);
+  margin-inline: auto;
+  padding: 2.25rem clamp(1rem, 2.5vw, 2.5rem) 2.5rem;
+  display: flex;
+  gap: 2.5rem;
+  align-items: stretch;
+}
+.solutions {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+.solutions li,
+.industries li {
+  animation: item 0.5s var(--ease) both;
+  animation-delay: calc(var(--i) * 40ms);
+}
+@keyframes item {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.sol {
+  display: flex;
+  gap: 1rem;
+  padding: 1.1rem;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  transition: background-color 0.3s, border-color 0.3s;
+  height: 100%;
+}
+.sol:hover,
+.sol:focus-visible {
+  background: var(--w-05);
+  border-color: var(--w-10);
+}
+.icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--white);
+}
+.title {
+  display: block;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 0.3rem;
+}
+.line {
+  display: block;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--w-70);
+}
+.feature {
+  position: relative;
+  flex: 0 0 300px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  min-height: 220px;
+}
+.featureImg {
+  object-fit: cover;
+}
+.featureText {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  align-items: flex-start;
+}
+.featureHead {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.2rem;
+  line-height: 1.15;
+}
+.industries {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.25rem 1rem;
+}
+.ind {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 0.75rem;
+  min-height: 44px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: background-color 0.3s, color 0.3s;
+}
+.ind svg {
+  color: var(--accent);
+  flex: none;
+}
+.ind:hover,
+.ind:focus-visible {
+  background: var(--w-05);
+}
+.all {
+  align-self: flex-end;
+  white-space: nowrap;
+}

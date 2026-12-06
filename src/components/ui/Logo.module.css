@@ -1,0 +1,57 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: inherit;
+}
+.mark {
+  width: 2.6rem;
+  height: 2.6rem;
+  flex: none;
+}
+.words {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+.name {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: 0.02em;
+}
+.sub {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.65;
+  margin-top: 0.3rem;
+}
+.sm .mark {
+  width: 2.2rem;
+  height: 2.2rem;
+}
+.sm .name {
+  font-size: 1.05rem;
+}
+.lg .mark {
+  width: 3.4rem;
+  height: 3.4rem;
+}
+.lg .name {
+  font-size: 1.6rem;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 10px;
+  padding: 0.35rem 0.7rem;
+}
+.white {
+  background: var(--white);
+}
+.img {
+  height: 2.6rem;
+  width: auto;
+}

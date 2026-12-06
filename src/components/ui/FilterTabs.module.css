@@ -1,0 +1,61 @@
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+.label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--b-60);
+  min-width: 5.5rem;
+}
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid var(--b-15);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color 0.35s var(--ease), color 0.35s, border-color 0.35s;
+}
+@media (hover: hover) {
+  .pill:hover {
+    border-color: var(--dark);
+  }
+}
+.active,
+.active:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--white);
+}
+.count {
+  font-size: 0.72rem;
+  opacity: 0.7;
+}
+.dark .label {
+  color: var(--w-55);
+}
+.dark .pill {
+  border-color: var(--w-15);
+  color: var(--white);
+}
+@media (hover: hover) {
+  .dark .pill:hover {
+    border-color: var(--white);
+  }
+}
+.dark .active {
+  border-color: var(--accent);
+}

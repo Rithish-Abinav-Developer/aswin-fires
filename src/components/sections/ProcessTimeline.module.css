@@ -1,0 +1,139 @@
+.slider {
+  position: relative;
+  min-width: 0;
+}
+.track {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(260px, calc((100% - 0.01px) / 4), 360px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 0.5rem;
+}
+.track::-webkit-scrollbar {
+  display: none;
+}
+.track:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+}
+.step {
+  position: relative;
+  scroll-snap-align: start;
+  padding-right: clamp(1.5rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+/* connecting line runs through each step's dot, so it scrolls with the cards */
+.step::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(clamp(3.5rem, 6vw, 5.5rem) + 0.85rem + 6px);
+  height: 1px;
+  background: var(--b-15);
+}
+.step:last-child::before {
+  right: auto;
+  width: 13px;
+}
+.num {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: clamp(3.5rem, 6vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--b-10);
+  transition: color 0.5s;
+}
+@media (hover: hover) {
+  .step:hover .num {
+    color: var(--accent);
+  }
+}
+.dot {
+  position: relative;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin: 0.85rem 0 1.75rem;
+  box-shadow: 0 0 0 6px rgba(217, 29, 29, 0.12);
+}
+.title {
+  margin-bottom: 0.6rem;
+}
+.text {
+  font-size: 0.98rem;
+  max-width: 19rem;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+.bar {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  background: var(--b-10);
+  overflow: hidden;
+}
+.bar span {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease);
+}
+.arrows {
+  display: flex;
+  gap: 0.6rem;
+}
+.arrows button {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid var(--b-15);
+  color: inherit;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s, opacity 0.3s;
+}
+.arrows button:hover:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--white);
+}
+.arrows button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+@media (max-width: 1100px) {
+  .track {
+    grid-auto-columns: clamp(260px, calc(100% / 2.4), 360px);
+  }
+}
+@media (max-width: 560px) {
+  .track {
+    grid-auto-columns: 82%;
+  }
+  .num {
+    font-size: 3rem;
+  }
+  .step::before {
+    top: calc(3rem + 0.85rem + 6px);
+  }
+  .arrows button {
+    width: 46px;
+    height: 46px;
+  }
+}
