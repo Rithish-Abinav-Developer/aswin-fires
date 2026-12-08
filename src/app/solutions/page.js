@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { solutions, solutionsHub } from "@/data/solutions";
 import { pageMeta } from "@/lib/seo";
 import PageHeader from "@/components/ui/PageHeader";
-import CtaBand from "@/components/ui/CtaBand";
+import SiteCta from "@/components/sections/SiteCta";
 import Icon from "@/components/ui/Icon";
 import styles from "./solutions.module.css";
 
@@ -14,7 +14,7 @@ export default function SolutionsPage() {
   const s = solutionsHub;
   return (
     <>
-      <PageHeader image={s.heroImage} alt={s.heroAlt} eyebrow={s.eyebrow} title={s.h1} subheading={s.subheading} crumbs={[{ label: "Solutions" }]} />
+      <PageHeader image={s.heroImage} alt={s.heroAlt} title={s.h1} subheading={s.subheading} crumbs={[{ label: "Solutions" }]} />
 
       <section className="section">
         <div className="container">
@@ -52,7 +52,7 @@ export default function SolutionsPage() {
         ))}
       </section>
 
-      <CtaBand heading={s.cta.heading} text={s.cta.text} buttons={s.cta.buttons} />
+      <SiteCta />
     </>
   );
 }

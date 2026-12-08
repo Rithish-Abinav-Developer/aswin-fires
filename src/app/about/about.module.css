@@ -5,7 +5,7 @@
 }
 .lede {
   font-family: var(--font-head);
-  font-weight: 600;
+  font-weight: 500;
   font-size: clamp(1.3rem, 2.2vw, 1.85rem);
   line-height: 1.35;
   letter-spacing: -0.01em;
@@ -62,7 +62,7 @@
 }
 .monogram span {
   font-family: var(--font-head);
-  font-weight: 800;
+  font-weight: 500;
   font-size: clamp(6rem, 14vw, 11rem);
   letter-spacing: -0.05em;
   color: transparent;
@@ -81,7 +81,7 @@
   top: -0.1em;
   left: -0.08em;
   font-family: var(--font-head);
-  font-weight: 800;
+  font-weight: 500;
   font-size: clamp(8rem, 16vw, 14rem);
   line-height: 1;
   color: var(--accent);
@@ -91,7 +91,7 @@
 .quote p {
   position: relative;
   font-family: var(--font-head);
-  font-weight: 600;
+  font-weight: 500;
   font-size: clamp(1.5rem, 2.8vw, 2.5rem);
   line-height: 1.25;
   letter-spacing: -0.015em;
@@ -109,6 +109,7 @@
 .sign strong {
   color: var(--white);
   font-family: var(--font-head);
+  font-weight: 500;
   font-size: 1.2rem;
 }
 
@@ -129,22 +130,21 @@
   background: var(--accent);
   color: var(--white);
 }
-.vision :global(.eyebrow) {
-  color: var(--white);
-}
-.vision :global(.eyebrow)::before {
-  background: var(--white);
-}
 .mission {
   background: var(--dark-solid);
   color: var(--white);
 }
-.mission :global(.eyebrow) {
-  color: var(--white);
+/* "Our vision" / "Our mission": small heading labelling each statement */
+.vmLabel {
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  line-height: 1.2;
+  color: var(--w-70);
 }
 .vmText {
   font-family: var(--font-head);
-  font-weight: 700;
+  font-weight: 500;
   font-size: clamp(1.5rem, 2.8vw, 2.5rem);
   line-height: 1.2;
   letter-spacing: -0.015em;
@@ -169,7 +169,7 @@
 }
 .vNum {
   font-family: var(--font-head);
-  font-weight: 800;
+  font-weight: 500;
   font-size: clamp(3rem, 5vw, 4.5rem);
   line-height: 1;
   color: var(--accent);
@@ -211,7 +211,7 @@
   border: 1px solid var(--w-30);
   border-radius: 999px;
   font-family: var(--font-head);
-  font-weight: 700;
+  font-weight: 500;
   font-size: clamp(1.05rem, 2vw, 1.6rem);
   line-height: 1.2;
   transition: background-color 0.4s, border-color 0.4s;

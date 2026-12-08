@@ -40,6 +40,13 @@ export const quoteForm = {
 };
 
 // Home closing CTA short form
+// Contact page form (the Get a Quote page keeps the full quote form)
+export const contactForm = {
+  heading: "Send us a message",
+  fields: { name: "Name", email: "Email", phone: "Phone number", location: "Location", message: "Message" },
+  submitLabel: "Send Message",
+};
+
 export const callbackForm = {
   fields: ["Name", "Phone", "Company", "Requirement", "Message"],
   submitLabel: "Request a Call Back",

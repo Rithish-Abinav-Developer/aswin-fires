@@ -1,4 +1,4 @@
-import { Manrope, Syne } from "next/font/google";
+import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
 import { siteConfig } from "@/data/siteConfig";
 import { homePage } from "@/data/home";
 import { P } from "@/lib/media";
@@ -12,8 +12,9 @@ import AOSInit from "@/components/layout/AOSInit";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import "./globals.css";
 
-const syne = Syne({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-syne", display: "swap" });
-const manrope = Manrope({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-manrope", display: "swap" });
+// Headings: Bricolage Grotesque at a single weight (500) across the site.
+const headFont = Bricolage_Grotesque({ subsets: ["latin"], weight: ["500"], variable: "--font-heading", display: "swap" });
+const bodyFont = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-text", display: "swap" });
 
 export const metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
@@ -64,7 +65,7 @@ const localBusiness = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-IN" className={`${syne.variable} ${manrope.variable}`}>
+    <html lang="en-IN" className={`${headFont.variable} ${bodyFont.variable}`}>
       <body>
         <a href="#main" className="skip-link">
           Skip to content

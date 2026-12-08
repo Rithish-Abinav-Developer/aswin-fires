@@ -28,7 +28,7 @@
 }
 .year {
   font-family: var(--font-head);
-  font-weight: 800;
+  font-weight: 500;
   font-size: 1.6rem;
   line-height: 1;
   color: var(--b-15);
@@ -51,7 +51,7 @@
 }
 .title {
   font-family: var(--font-head);
-  font-weight: 700;
+  font-weight: 500;
   font-size: 1.1rem;
   line-height: 1.25;
   flex: 1;
@@ -107,7 +107,7 @@
 }
 .docTitle {
   font-family: var(--font-head);
-  font-weight: 700;
+  font-weight: 500;
 }
 .frame {
   flex: 1;

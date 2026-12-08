@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronDown, Phone, X } from "lucide-react";
 import { mainNav } from "@/data/navigation";
-import { solutions } from "@/data/solutions";
+import { solutionsMenu } from "@/data/solutions";
 import { industries } from "@/data/industries";
 import { siteConfig } from "@/data/siteConfig";
 import Logo from "@/components/ui/Logo";
@@ -14,7 +14,7 @@ import { lockScroll, unlockScroll } from "@/lib/lenis";
 import styles from "./MobileMenu.module.css";
 
 const subLinks = {
-  solutions: solutions.map((s) => ({ label: s.cardTitle, href: `/solutions/${s.slug}` })),
+  solutions: solutionsMenu.map((s) => ({ label: s.title, href: s.href })),
   industries: industries.map((i) => ({ label: i.title, href: `/industries#${i.id}` })),
 };
 
@@ -94,7 +94,7 @@ export default function MobileMenu({ open, onClose, pathname, returnFocusRef }) 
         <nav aria-label="Mobile">
           <ul className={styles.list}>
             {mainNav.map((item, i) => {
-              const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+              const active = [item.href, ...(item.also || [])].some((h) => pathname.startsWith(h));
               const isOpen = expanded === item.mega;
               return (
                 <li key={item.href} className={styles.item} style={{ "--i": i }}>

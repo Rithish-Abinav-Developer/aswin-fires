@@ -83,16 +83,15 @@
   color: var(--w-70);
 }
 .label {
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--b-60);
+  font-family: var(--font-head);
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--dark);
   margin-bottom: 0.85rem;
 }
 :global(.section--dark) .label {
-  color: var(--w-55);
+  color: var(--white);
 }
 .clients {
   display: flex;
@@ -105,7 +104,7 @@
   background: var(--white);
   color: var(--dark);
   font-family: var(--font-head);
-  font-weight: 700;
+  font-weight: 500;
   font-size: 0.95rem;
   border: 1px solid var(--b-10);
 }

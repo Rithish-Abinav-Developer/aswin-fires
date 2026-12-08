@@ -28,12 +28,11 @@
   padding-left: 1rem;
 }
 .colHead {
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--w-55);
+  font-family: var(--font-head);
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--white);
   margin-bottom: 1.25rem;
 }
 .list {
@@ -70,7 +69,7 @@
   flex-wrap: wrap;
   gap: 0.5rem 2rem;
   font-family: var(--font-head);
-  font-weight: 700;
+  font-weight: 500;
   font-size: clamp(1rem, 1.6vw, 1.3rem);
 }
 .standards li {
@@ -115,7 +114,7 @@
 }
 .wordmark {
   font-family: var(--font-head);
-  font-weight: 800;
+  font-weight: 500;
   font-size: clamp(3.5rem, 17.5vw, 22rem);
   line-height: 0.78;
   letter-spacing: -0.05em;

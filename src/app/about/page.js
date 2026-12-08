@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/seo";
 import PageHeader from "@/components/ui/PageHeader";
 import SectionHeading from "@/components/ui/SectionHeading";
 import DataTable from "@/components/ui/DataTable";
-import CtaBand from "@/components/ui/CtaBand";
+import SiteCta from "@/components/sections/SiteCta";
 import CertificateCards from "@/components/sections/CertificateCards";
 import PartnerLogos from "@/components/sections/PartnerLogos";
 import styles from "./about.module.css";
@@ -17,14 +17,14 @@ export default function AboutPage() {
   const md = a.mdMessage;
   return (
     <>
-      <PageHeader image={a.heroImage} alt={a.heroAlt} eyebrow={a.eyebrow} title={a.h1} subheading={a.subheading} crumbs={[{ label: "About Us" }]} />
+      <PageHeader image={a.heroImage} alt={a.heroAlt} title={a.h1} subheading={a.subheading} crumbs={[{ label: "About Us" }]} />
 
       {/* Who we are */}
       <section className="section">
         <span className="section-num">01</span>
         <div className="container grid12">
           <div className="col-5">
-            <SectionHeading eyebrow={a.whoWeAre.eyebrow} heading={a.whoWeAre.heading} highlight="system integrator" />
+            <SectionHeading heading={a.whoWeAre.heading} highlight="system integrator" />
           </div>
           <div className={`col-7 ${styles.who}`}>
             <p className={styles.lede} data-aos="fade-up">
@@ -66,9 +66,6 @@ export default function AboutPage() {
             </div>
           </div>
           <div className={`col-7 ${styles.quoteCol}`}>
-            <p className="eyebrow" data-aos="fade-up">
-              {md.eyebrow}
-            </p>
             <blockquote className={styles.quote} data-aos="fade-up" data-aos-delay="100">
               <span className={styles.mark} aria-hidden="true">
                 “
@@ -90,12 +87,12 @@ export default function AboutPage() {
       {/* Vision & Mission */}
       <section className={styles.vm} aria-label="Vision and mission">
         <div className={`${styles.panel} ${styles.vision}`} data-aos="fade-right">
-          <p className="eyebrow">Our vision</p>
-          <h2 className={styles.vmText}>{a.vision}</h2>
+          <h2 className={styles.vmLabel}>Our vision</h2>
+          <p className={styles.vmText}>{a.vision}</p>
         </div>
         <div className={`${styles.panel} ${styles.mission} grain`} data-aos="fade-left">
-          <p className="eyebrow">Our mission</p>
-          <h2 className={styles.vmText}>{a.mission}</h2>
+          <h2 className={styles.vmLabel}>Our mission</h2>
+          <p className={styles.vmText}>{a.mission}</p>
         </div>
       </section>
 
@@ -103,7 +100,7 @@ export default function AboutPage() {
       <section className="section">
         <span className="section-num">02</span>
         <div className="container">
-          <SectionHeading eyebrow="What drives us" heading="Our values" />
+          <SectionHeading heading="Our values" />
           <ul className={styles.values}>
             {a.values.map((v, i) => (
               <li key={v.title} className={`card ${styles.value}`} data-aos="zoom-in" data-aos-delay={Math.min(i * 100, 600)}>
@@ -121,7 +118,7 @@ export default function AboutPage() {
         <span className="section-num">03</span>
         <div className="container grid12">
           <div className="col-5">
-            <SectionHeading eyebrow="Engineering" heading={a.engineering.heading} highlight="apart" />
+            <SectionHeading heading={a.engineering.heading} highlight="apart" />
           </div>
           <div className="col-7">
             <DataTable columns={a.engineering.columns} rows={a.engineering.rows} caption={a.engineering.heading} />
@@ -133,7 +130,7 @@ export default function AboutPage() {
       {siteConfig.team.length > 0 && (
         <section className="section">
           <div className="container">
-            <SectionHeading eyebrow="People" heading={a.teamHeading} />
+            <SectionHeading heading={a.teamHeading} />
             <ul className={styles.team}>
               {siteConfig.team.map((m) => (
                 <li key={m.name} className="card">
@@ -155,10 +152,10 @@ export default function AboutPage() {
       )}
 
       {/* Certifications */}
-      <section className="section">
+      <section id="certifications" className="section">
         <span className="section-num">04</span>
         <div className="container">
-          <SectionHeading eyebrow="Credentials" heading={a.certificationsHeading} highlight="registrations" />
+          <SectionHeading heading={a.certificationsHeading} highlight="registrations" />
           {siteConfig.certificationBadges.length > 0 && (
             <ul className={`tag-list ${styles.badges}`}>
               {siteConfig.certificationBadges.map((b) => (
@@ -176,7 +173,7 @@ export default function AboutPage() {
       <section className="section section--dark grain">
         <span className="section-num">05</span>
         <div className="container">
-          <SectionHeading eyebrow="Partners" heading={a.partnersHeading} />
+          <SectionHeading heading={a.partnersHeading} />
           <PartnerLogos />
           <div className={styles.standards}>
             <h2 className={`h3 ${styles.stdHead}`} data-aos="fade-up">
@@ -193,7 +190,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <CtaBand heading={a.cta.heading} text={a.cta.text} buttons={a.cta.buttons} />
+      <SiteCta />
     </>
   );
 }

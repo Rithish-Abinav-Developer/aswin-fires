@@ -43,7 +43,6 @@ function ProjectBody({ project }) {
       </div>
 
       <div className={styles.content} data-lenis-prevent>
-        <p className="eyebrow">Project</p>
         <h2 className={styles.title}>{projectTitle(project)}</h2>
 
         <dl className={styles.details}>

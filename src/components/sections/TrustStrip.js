@@ -1,20 +1,30 @@
 import Image from "next/image";
 import Marquee from "@/components/ui/Marquee";
+import SectionHeading from "@/components/ui/SectionHeading";
 import { trustLogos } from "@/data/clients";
 import styles from "./TrustStrip.module.css";
 
-/** Label + infinite client-logo marquee (all logos from "client logos"). */
-export default function TrustStrip({ label }) {
+/**
+ * Two rows of continuously scrolling client logos (all files in "client logos").
+ * Home: a left-aligned body-text label. Projects page: pass `heading` for a section heading.
+ */
+export default function TrustStrip({ label, heading, id }) {
   const half = Math.ceil(trustLogos.length / 2);
   return (
-    <section id="after-hero" className={styles.strip} aria-label={label}>
+    <section id={id} className={styles.strip} aria-label={heading || label}>
       <div className={`container ${styles.head}`}>
-        <p className="eyebrow" data-aos="fade-up">
-          {label}
-        </p>
-        <span className={styles.count} data-aos="fade-up" data-aos-delay="100">
-          60+ organisations · 20 sectors · 9+ states
-        </span>
+        {heading ? (
+          <SectionHeading heading={heading} className={styles.heading} />
+        ) : (
+          <div className={styles.labelRow}>
+            <p className={styles.label} data-aos="fade-up">
+              {label}
+            </p>
+            <span className={styles.count} data-aos="fade-up" data-aos-delay="100">
+              60+ organisations · 20 sectors · 9+ states
+            </span>
+          </div>
+        )}
       </div>
       <div className={styles.rows}>
         <Marquee duration={90} label="Client logos">

@@ -5,7 +5,7 @@ import { industries, industriesPage } from "@/data/industries";
 import { projects } from "@/data/projects";
 import { pageMeta } from "@/lib/seo";
 import PageHeader from "@/components/ui/PageHeader";
-import CtaBand from "@/components/ui/CtaBand";
+import SiteCta from "@/components/sections/SiteCta";
 import Icon from "@/components/ui/Icon";
 import styles from "./industries.module.css";
 
@@ -15,7 +15,7 @@ export default function IndustriesPage() {
   const p = industriesPage;
   return (
     <>
-      <PageHeader image={p.heroImage} alt={p.heroAlt} eyebrow={p.eyebrow} title={p.h1} subheading={p.intro} crumbs={[{ label: "Industries" }]} />
+      <PageHeader image={p.heroImage} alt={p.heroAlt} title={p.h1} subheading={p.intro} crumbs={[{ label: "Industries" }]} />
 
       {/* Quick index */}
       <nav className={styles.index} aria-label="Industries on this page">
@@ -80,7 +80,7 @@ export default function IndustriesPage() {
         );
       })}
 
-      <CtaBand heading={p.cta.heading} text={p.cta.text} buttons={p.cta.buttons} />
+      <SiteCta />
     </>
   );
 }

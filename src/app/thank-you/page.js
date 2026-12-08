@@ -16,7 +16,6 @@ export default function ThankYouPage() {
         <span className={styles.badge} aria-hidden="true">
           <Check size={40} strokeWidth={2.5} />
         </span>
-        <p className="eyebrow">Enquiry received</p>
         <h1 className="h1">
           Thank <span className="accent">you</span>.
         </h1>

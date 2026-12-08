@@ -85,7 +85,6 @@ export default function HeroSlider({ slides }) {
               <div className="tint" />
             </div>
             <div className={`container ${styles.content}`}>
-              <p className={`eyebrow ${styles.eyebrow}`}>{s.eyebrow}</p>
               <Heading className={`h-hero ${styles.headline}`}>
                 {s.headline.map((line, l) => (
                   <span key={line} className={styles.line}>

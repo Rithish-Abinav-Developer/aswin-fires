@@ -58,6 +58,8 @@ export const homePage = {
     { value: siteConfig.clientsCount, suffix: "+", label: "clients", text: `across ${siteConfig.sectorsCount} sectors` },
     { value: siteConfig.sectorsCount, suffix: "", label: "sectors", text: "served by one engineering team" },
     { value: siteConfig.statesCount, suffix: "+", label: "states", text: "served across India" },
+    // TODO: fourth card – currently a copy of the "states" card; the client will supply its content.
+    { value: siteConfig.years, suffix: "+", label: "years ", text: "of fire protection engineering" },
   ].filter(Boolean),
 
   whatWeDo: {

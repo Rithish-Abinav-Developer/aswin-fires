@@ -12,10 +12,9 @@ import ProcessTimeline from "@/components/sections/ProcessTimeline";
 import PartnerLogos from "@/components/sections/PartnerLogos";
 import CertificateCards from "@/components/sections/CertificateCards";
 import Testimonials from "@/components/sections/Testimonials";
-import { CallbackForm } from "@/components/sections/QuoteForm";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
-import CtaBand from "@/components/ui/CtaBand";
+import SiteCta from "@/components/sections/SiteCta";
 import styles from "./home.module.css";
 
 export const metadata = pageMeta(homePage.seo, "/", homePage.banners[0].image);
@@ -25,14 +24,14 @@ export default function HomePage() {
   return (
     <>
       <HeroSlider slides={h.banners} />
-      <TrustStrip label={h.trustLabel} />
+      <TrustStrip id="after-hero" label={h.trustLabel} />
       <KeyNumbers items={h.keyNumbers} />
 
       {/* What we do */}
       <section className="section">
         <span className="section-num">01</span>
         <div className="container">
-          <SectionHeading eyebrow={h.whatWeDo.eyebrow} heading={h.whatWeDo.heading} highlight="under one roof" intro={h.whatWeDo.intro}>
+          <SectionHeading heading={h.whatWeDo.heading} highlight="under one roof" intro={h.whatWeDo.intro}>
             <div className={styles.headingCta} data-aos="fade-up" data-aos-delay="200">
               <Button href="/solutions" label="Explore Our Solutions" variant="secondary" />
             </div>
@@ -41,14 +40,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      <WhyAswin eyebrow={h.whyAswin.eyebrow} heading={h.whyAswin.heading} reasons={h.whyAswin.reasons} number="02" />
+      <WhyAswin heading={h.whyAswin.heading} reasons={h.whyAswin.reasons} number="02" />
 
       {/* Industries */}
       <section className="section">
         <span className="section-num">03</span>
         <div className="container">
           <div className={styles.split}>
-            <SectionHeading eyebrow={h.industries.eyebrow} heading={h.industries.heading} highlight="your industry" />
+            <SectionHeading heading={h.industries.heading} highlight="your industry" />
             <div data-aos="fade-left">
               <Button href={h.industries.cta.href} label={h.industries.cta.label} variant="secondary" />
             </div>
@@ -62,7 +61,7 @@ export default function HomePage() {
         <span className="section-num">04</span>
         <div className="container">
           <div className={styles.split}>
-            <SectionHeading eyebrow={h.featured.eyebrow} heading={h.featured.heading} />
+            <SectionHeading heading={h.featured.heading} />
             <div data-aos="fade-left">
               <Button href={h.featured.cta.href} label={h.featured.cta.label} variant="light" />
             </div>
@@ -75,7 +74,7 @@ export default function HomePage() {
       <section className="section">
         <span className="section-num">05</span>
         <div className="container">
-          <SectionHeading eyebrow={h.process.eyebrow} heading={h.process.heading} highlight="lifetime support" />
+          <SectionHeading heading={h.process.heading} highlight="lifetime support" />
           <ProcessTimeline steps={h.process.steps} />
         </div>
       </section>
@@ -84,21 +83,22 @@ export default function HomePage() {
       <section className="section section--soft">
         <span className="section-num">06</span>
         <div className="container">
-          <SectionHeading eyebrow={h.partners.eyebrow} heading={h.partners.heading} highlight="certified processes" />
+          <SectionHeading heading={h.partners.heading} highlight="certified processes" />
           <PartnerLogos />
           <h3 className={`h3 ${styles.subhead}`} data-aos="fade-up">
             Completion certificates from our clients
           </h3>
-          <CertificateCards />
+          <CertificateCards limit={4} />
+          <div className={styles.certCta} data-aos="fade-up">
+            <Button href="/about#certifications" label="View All Certificates" variant="secondary" />
+          </div>
         </div>
       </section>
 
       <Testimonials heading={h.testimonialsHeading} />
 
       {/* Closing CTA band with call-back form */}
-      <CtaBand heading={h.closing.heading} text={h.closing.text}>
-        <CallbackForm />
-      </CtaBand>
+      <SiteCta />
     </>
   );
 }

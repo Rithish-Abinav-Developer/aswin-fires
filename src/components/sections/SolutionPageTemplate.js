@@ -7,7 +7,7 @@ import PageHeader from "@/components/ui/PageHeader";
 import SectionHeading from "@/components/ui/SectionHeading";
 import DataTable from "@/components/ui/DataTable";
 import Accordion from "@/components/ui/Accordion";
-import CtaBand from "@/components/ui/CtaBand";
+import SiteCta from "@/components/sections/SiteCta";
 import Icon from "@/components/ui/Icon";
 import ProjectGrid from "./ProjectGrid";
 import styles from "./SolutionPageTemplate.module.css";
@@ -28,7 +28,7 @@ export default function SolutionPageTemplate({ solution }) {
       <PageHeader
         image={solution.heroImage}
         alt={solution.heroAlt}
-        eyebrow={`Solutions · ${String(index + 1).padStart(2, "0")}`}
+       
         title={solution.h1}
         subheading={solution.intro}
         crumbs={[{ label: "Solutions", href: "/solutions" }, { label: solution.cardTitle }]}
@@ -67,7 +67,7 @@ export default function SolutionPageTemplate({ solution }) {
 
             {/* Systems we deliver */}
             <div className={styles.block}>
-              <SectionHeading eyebrow={solution.cardTitle} heading={solution.systems.heading} />
+              <SectionHeading heading={solution.systems.heading} />
               {solution.systems.type === "table" ? (
                 <DataTable columns={solution.systems.columns} rows={solution.systems.rows} caption={solution.systems.heading} />
               ) : (
@@ -89,7 +89,7 @@ export default function SolutionPageTemplate({ solution }) {
             {solution.sections.map((sec) =>
               sec.type === "statement" ? (
                 <div key={sec.heading} className={`${styles.block} ${styles.statement}`} data-aos="fade-up">
-                  <p className="eyebrow">{sec.heading}</p>
+                  <h2 className={`h3 ${styles.blockHead}`}>{sec.heading}</h2>
                   <p className={styles.statementText}>{sec.text}</p>
                 </div>
               ) : (
@@ -173,7 +173,7 @@ export default function SolutionPageTemplate({ solution }) {
       {related.length > 0 && (
         <section className="section section--dark grain">
           <div className="container">
-            <SectionHeading eyebrow="Related projects" heading={`${solution.cardTitle} in the field`} />
+            <SectionHeading heading={`${solution.cardTitle} in the field`} />
             <ProjectGrid projects={related} />
             <p className={styles.more}>
               <Link href="/projects" className="link-u">
@@ -188,7 +188,7 @@ export default function SolutionPageTemplate({ solution }) {
       <section className="section">
         <div className="container grid12">
           <div className="col-4">
-            <SectionHeading eyebrow={solution.faqHeading || "FAQs"} heading="Questions we often hear" />
+            <SectionHeading heading="Questions we often hear" />
           </div>
           <div className="col-8">
             <Accordion items={solution.faqs} />
@@ -196,7 +196,7 @@ export default function SolutionPageTemplate({ solution }) {
         </div>
       </section>
 
-      <CtaBand heading={solution.cta.heading} text={solution.cta.text} buttons={solution.cta.buttons} />
+      <SiteCta />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
     </>
   );

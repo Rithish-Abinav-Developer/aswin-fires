@@ -390,3 +390,9 @@ export const systemFilters = [
   { key: "passive", label: "Passive" },
   { key: "security", label: "Security" },
 ];
+
+/** Solutions menu (desktop mega menu + mobile drawer): the five solution pages, then AMC last. */
+export const solutionsMenu = [
+  ...solutions.map((s) => ({ href: `/solutions/${s.slug}`, title: s.cardTitle, line: s.oneLiner, icon: s.icon })),
+  { href: "/amc-maintenance", title: "AMC & Maintenance", line: "Inspection, testing, refilling, training and breakdown support.", icon: "Wrench" },
+];

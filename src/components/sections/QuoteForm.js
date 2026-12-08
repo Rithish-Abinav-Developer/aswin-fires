@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ChevronDown, UploadCloud } from "lucide-react";
 import Button from "@/components/ui/Button";
-import { quoteForm, callbackForm } from "@/data/contact";
+import { quoteForm, callbackForm, contactForm } from "@/data/contact";
 import { careersPage } from "@/data/careers";
 import { siteConfig } from "@/data/siteConfig";
 import { searchParamStore } from "@/lib/hashStore";
@@ -172,6 +172,34 @@ export default function QuoteForm({ focusOnMount }) {
         </label>
       </div>
       <Button type="submit" label={quoteForm.submitLabel} className={styles.submit} />
+    </form>
+  );
+}
+
+/* ── Contact page form: Name, Email, Phone, Location, Message ── */
+export function ContactForm() {
+  const onSubmit = useThankYou();
+  const f = contactForm;
+  return (
+    <form className={styles.form} onSubmit={onSubmit} aria-labelledby="contact-form-title">
+      <div className={styles.head}>
+        <h2 id="contact-form-title" className="h3">
+          {f.heading}
+        </h2>
+        <p className={styles.legend}>
+          <span className={styles.req}>*</span> Required fields
+        </p>
+      </div>
+      <div className={styles.grid}>
+        <Field label={f.fields.name} name="name" required autoComplete="name" />
+        <Field label={f.fields.email} name="email" type="email" required autoComplete="email" />
+        <Field label={f.fields.phone} name="phone" type="tel" required autoComplete="tel" />
+        <Field label={f.fields.location} name="location" autoComplete="address-level2" />
+        <div className={styles.full}>
+          <Field label={f.fields.message} name="message" textarea required />
+        </div>
+      </div>
+      <Button type="submit" label={f.submitLabel} className={styles.submit} />
     </form>
   );
 }

@@ -1,14 +1,69 @@
-.filters {
+/* Heading row: title left, industry dropdown right */
+.head {
   display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  padding-bottom: 2rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  padding-bottom: 1.75rem;
   margin-bottom: clamp(2rem, 4vw, 3rem);
   border-bottom: 1px solid var(--b-10);
 }
-.result {
+.title {
+  margin-bottom: 0;
+}
+.filter {
+  display: grid;
+  gap: 0.4rem;
+  width: min(100%, 300px);
+}
+.filterLabel {
   font-size: 0.85rem;
+  font-weight: 600;
   color: var(--b-60);
+}
+.selectWrap {
+  position: relative;
+}
+.select {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 2.75rem 0 1rem;
+  border: 1px solid var(--b-15);
+  border-radius: var(--radius);
+  background: var(--white);
+  font: inherit;
+  font-weight: 600;
+  color: var(--dark);
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.select:hover {
+  border-color: var(--b-30);
+}
+.select:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(217, 29, 29, 0.15);
+}
+.chev {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--b-60);
+}
+.result {
+  font-size: 0.8rem;
+  color: var(--b-60);
+}
+@media (max-width: 640px) {
+  .filter {
+    width: 100%;
+  }
 }
 .grid {
   display: grid;

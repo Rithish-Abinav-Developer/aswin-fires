@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import { solutions } from "@/data/solutions";
+import { solutionsMenu } from "@/data/solutions";
 import { industries } from "@/data/industries";
 import Icon from "@/components/ui/Icon";
 import Button from "@/components/ui/Button";
@@ -16,15 +16,15 @@ export default function MegaMenu({ type, open, onNavigate, onMouseEnter }) {
         {type === "solutions" ? (
           <>
             <ul className={styles.solutions}>
-              {solutions.map((s, i) => (
-                <li key={s.slug} style={{ "--i": i }}>
-                  <Link href={`/solutions/${s.slug}`} className={styles.sol} onClick={onNavigate}>
+              {solutionsMenu.map((s, i) => (
+                <li key={s.href} style={{ "--i": i }}>
+                  <Link href={s.href} className={styles.sol} onClick={onNavigate}>
                     <span className={styles.icon}>
                       <Icon name={s.icon} size={22} />
                     </span>
                     <span>
-                      <span className={styles.title}>{s.cardTitle}</span>
-                      <span className={styles.line}>{s.oneLiner}</span>
+                      <span className={styles.title}>{s.title}</span>
+                      <span className={styles.line}>{s.line}</span>
                     </span>
                   </Link>
                 </li>

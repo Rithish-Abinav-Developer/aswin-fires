@@ -4,7 +4,7 @@ import { amcPage } from "@/data/amc";
 import { pageMeta } from "@/lib/seo";
 import PageHeader from "@/components/ui/PageHeader";
 import SectionHeading from "@/components/ui/SectionHeading";
-import CtaBand from "@/components/ui/CtaBand";
+import SiteCta from "@/components/sections/SiteCta";
 import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
 import Marquee from "@/components/ui/Marquee";
@@ -17,13 +17,13 @@ export default function AmcPage() {
   const a = amcPage;
   return (
     <>
-      <PageHeader image={a.heroImage} alt={a.heroAlt} eyebrow={a.eyebrow} title={a.h1} subheading={a.intro} crumbs={[{ label: "AMC & Maintenance" }]} />
+      <PageHeader image={a.heroImage} alt={a.heroAlt} title={a.h1} subheading={a.intro} crumbs={[{ label: "AMC & Maintenance" }]} />
 
       {/* What our AMC covers */}
       <section className="section">
         <span className="section-num">01</span>
         <div className="container">
-          <SectionHeading eyebrow="Coverage" heading={a.coversHeading} highlight="covers" />
+          <SectionHeading heading={a.coversHeading} highlight="covers" />
           <ul className={styles.checklist}>
             {a.covers.map((c, i) => (
               <li key={c} data-aos="fade-up" data-aos-delay={Math.min((i % 3) * 100, 600)}>
@@ -41,7 +41,7 @@ export default function AmcPage() {
       <section className="section section--dark grain">
         <span className="section-num">02</span>
         <div className="container">
-          <SectionHeading eyebrow="Plans" heading={a.plansHeading} />
+          <SectionHeading heading={a.plansHeading} />
           <ul className={styles.plans}>
             {a.plans.map((p, i) => (
               <li key={p.name} className={`${styles.plan} ${p.highlight ? styles.featured : ""}`} data-aos="fade-up" data-aos-delay={i * 100}>
@@ -71,7 +71,7 @@ export default function AmcPage() {
       <section className="section">
         <span className="section-num">03</span>
         <div className="container">
-          <SectionHeading eyebrow="Beyond AMC" heading={a.servicesHeading} />
+          <SectionHeading heading={a.servicesHeading} />
           <ul className={styles.services}>
             {a.services.map((s, i) => (
               <li key={s.title} className={`card ${styles.service}`} data-aos="zoom-in" data-aos-delay={Math.min(i * 100, 600)}>
@@ -115,7 +115,7 @@ export default function AmcPage() {
         </div>
       </section>
 
-      <CtaBand heading={a.cta.heading} text={a.cta.text} buttons={a.cta.buttons} />
+      <SiteCta />
     </>
   );
 }

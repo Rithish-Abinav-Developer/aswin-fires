@@ -35,3 +35,15 @@
   background: var(--accent);
   box-shadow: 0 0 0 6px rgba(217, 29, 29, 0.3);
 }
+
+/* Inside a page column (Contact page, under the form) */
+.inline {
+  height: clamp(320px, 40vw, 440px);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.inline .pin {
+  left: 1rem;
+  bottom: 1rem;
+  max-width: calc(100% - 2rem);
+}

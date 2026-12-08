@@ -21,7 +21,7 @@
 }
 .num {
   font-family: var(--font-head);
-  font-weight: 800;
+  font-weight: 500;
   font-size: clamp(2.4rem, 4.2vw, 4rem);
   line-height: 0.85;
   white-space: nowrap;

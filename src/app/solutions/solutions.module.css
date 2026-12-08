@@ -1,11 +1,10 @@
 .statement {
   font-family: var(--font-head);
-  font-weight: 600;
+  font-weight: 500;
   font-size: clamp(1.6rem, 3.4vw, 3.1rem);
   line-height: 1.2;
   letter-spacing: -0.02em;
   max-width: 30ch;
-  text-indent: clamp(3rem, 12vw, 12rem);
 }
 .families {
   border-top: 1px solid var(--b-10);
@@ -46,7 +45,7 @@
   top: clamp(1.5rem, 4vw, 3rem);
   right: clamp(1.25rem, 4vw, 3rem);
   font-family: var(--font-head);
-  font-weight: 800;
+  font-weight: 500;
   font-size: clamp(5rem, 11vw, 10rem);
   line-height: 0.8;
   color: var(--b-05);

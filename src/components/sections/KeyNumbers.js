@@ -8,7 +8,7 @@ export default function KeyNumbers({ items }) {
       <div className={styles.glow} aria-hidden="true" />
       <div className={`container ${styles.grid}`} style={{ "--n": items.length }}>
         {items.map((item, i) => (
-          <div key={item.label} className={`glass ${styles.card}`} data-aos="fade-up" data-aos-delay={Math.min(i * 100, 600)}>
+          <div key={`${item.label}-${i}`} className={`glass ${styles.card}`} data-aos="fade-up" data-aos-delay={Math.min(i * 100, 600)}>
             <p className={styles.value}>
               <Counter value={item.value} suffix={item.suffix} />
             </p>

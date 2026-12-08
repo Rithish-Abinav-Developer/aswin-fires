@@ -248,25 +248,35 @@
   align-self: flex-start;
 }
 
-/* Dark / accent variant (callback form) */
+/* Dark / accent variant (call-back form in the CTA band): white borders, translucent fill;
+   a focused field turns white with dark text so typing stays readable. */
 .dark .input {
   background: rgba(255, 255, 255, 0.08);
-  border-color: var(--w-30);
+  border-color: var(--white);
   color: var(--white);
+  transition: border-color 0.3s, box-shadow 0.3s, background-color 0.3s, color 0.3s;
 }
 .dark .input:hover {
-  border-color: var(--w-55);
+  border-color: var(--white);
+  background: rgba(255, 255, 255, 0.12);
 }
 .dark .input:focus {
+  background: var(--white);
   border-color: var(--white);
-  box-shadow: 0 0 0 3px var(--w-15);
+  color: var(--dark);
+  box-shadow: 0 0 0 3px var(--w-30);
 }
-.dark .label,
-.dark .input:focus + .label {
+.dark .label {
   color: var(--w-70);
+}
+.dark .input:focus + .label {
+  color: var(--b-60);
 }
 .dark .req {
   color: var(--white);
+}
+.dark .input:focus + .label .req {
+  color: var(--accent);
 }
 .callback {
   display: grid;

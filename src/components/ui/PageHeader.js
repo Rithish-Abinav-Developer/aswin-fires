@@ -2,8 +2,8 @@ import Image from "next/image";
 import Breadcrumb from "./Breadcrumb";
 import styles from "./PageHeader.module.css";
 
-/** Inner-page hero: dark image overlay, breadcrumb, eyebrow, H1, sub-heading. */
-export default function PageHeader({ image, alt = "", eyebrow, title, subheading, crumbs, children }) {
+/** Inner-page hero: dark image overlay, breadcrumb, H1, sub-heading. */
+export default function PageHeader({ image, alt = "", title, subheading, crumbs, children }) {
   return (
     <header className={`${styles.header} grain on-dark`}>
       {image && (
@@ -16,11 +16,6 @@ export default function PageHeader({ image, alt = "", eyebrow, title, subheading
       <div className={`container ${styles.inner}`}>
         {crumbs && <Breadcrumb items={crumbs} />}
         <div className={styles.text}>
-          {eyebrow && (
-            <p className="eyebrow" data-aos="fade-up">
-              {eyebrow}
-            </p>
-          )}
           <h1 className={`h1 ${styles.title}`} data-aos="fade-up" data-aos-delay="50">
             {title}
           </h1>

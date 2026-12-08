@@ -23,15 +23,13 @@ export const ctas = {
   careers: { label: "Careers", href: "/careers" },
 };
 
+// Home is reached via the logo; Clients now lives on the Projects page; AMC sits in the Solutions menu.
 export const mainNav = [
-  { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
-  { label: "Solutions", href: "/solutions", mega: "solutions" },
+  { label: "Solutions", href: "/solutions", mega: "solutions", also: ["/amc-maintenance"] },
   { label: "Industries", href: "/industries", mega: "industries" },
   { label: "Projects", href: "/projects" },
   { label: "Products & Equipment", href: "/products" },
-  { label: "AMC & Maintenance", href: "/amc-maintenance" },
-  { label: "Clients", href: "/clients" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -44,3 +42,4 @@ export const companyLinks = [
   { label: "Clients", href: "/clients" },
   { label: "Careers", href: "/careers" },
 ];
+

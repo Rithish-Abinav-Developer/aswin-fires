@@ -5,5 +5,5 @@ import ContactView from "@/components/sections/ContactView";
 export const metadata = pageMeta(contactPage.seo, "/contact", contactPage.heroImage);
 
 export default function ContactPage() {
-  return <ContactView />;
+  return <ContactView variant="contact" />;
 }

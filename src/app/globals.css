@@ -18,8 +18,8 @@
   --b-30: rgba(0, 0, 0, 0.3);
   --b-60: rgba(0, 0, 0, 0.6);
 
-  --font-head: var(--font-syne), "Syne", system-ui, sans-serif;
-  --font-body: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  --font-head: var(--font-heading), "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: var(--font-text), "Plus Jakarta Sans", system-ui, sans-serif;
 
   --maxw: 1400px;
   --gutter: clamp(1.25rem, 5vw, 5rem);
@@ -141,7 +141,7 @@ h4,
 .h2,
 .h3 {
   font-family: var(--font-head);
-  font-weight: 700;
+  font-weight: 500;
   color: inherit;
   text-wrap: balance;
   overflow-wrap: break-word; /* last resort only: breaks a word solely when it cannot fit a line */
@@ -151,14 +151,14 @@ h4,
   font-size: var(--fs-hero);
   line-height: 0.95;
   letter-spacing: -0.03em;
-  font-weight: 800;
+  font-weight: 500;
 }
 .h1 {
   /* width cap keeps the longest single words ("organisations", "maintenance") inside a 320px column */
   font-size: min(var(--fs-h1), 8.4vw);
   line-height: 0.98;
   letter-spacing: -0.03em;
-  font-weight: 800;
+  font-weight: 500;
 }
 .h2 {
   font-size: var(--fs-h2);
@@ -169,35 +169,7 @@ h4,
   font-size: var(--fs-h3);
   line-height: 1.2;
   letter-spacing: -0.01em;
-  font-weight: 600;
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.9rem;
-  font-family: var(--font-body);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--accent);
-  line-height: 1.4;
-}
-.eyebrow::before {
-  content: "";
-  width: 32px;
-  height: 1px;
-  background: currentColor;
-  flex: none;
-}
-.section--dark .eyebrow,
-.on-dark .eyebrow {
-  color: var(--white);
-}
-.section--dark .eyebrow::before,
-.on-dark .eyebrow::before {
-  background: var(--accent);
+  font-weight: 500;
 }
 
 .lead {
@@ -287,7 +259,7 @@ h4,
   top: clamp(1.5rem, 4vw, 3rem);
   right: var(--gutter);
   font-family: var(--font-head);
-  font-weight: 800;
+  font-weight: 500;
   font-size: clamp(5rem, 14vw, 13rem);
   line-height: 0.8;
   color: var(--b-05);

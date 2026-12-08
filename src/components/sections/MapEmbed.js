@@ -1,10 +1,10 @@
 import { siteConfig } from "@/data/siteConfig";
 import styles from "./MapEmbed.module.css";
 
-/** Full-width Google Maps iframe of the Saidapet office, styled dark/greyscale. */
-export default function MapEmbed() {
+/** Google Maps iframe of the Saidapet office, styled dark/greyscale. `inline` fits it inside a column. */
+export default function MapEmbed({ inline = false }) {
   return (
-    <div className={styles.wrap}>
+    <div className={`${styles.wrap} ${inline ? styles.inline : ""}`}>
       <iframe
         src={siteConfig.mapEmbedUrl}
         title={`Map: ${siteConfig.name}, ${siteConfig.address.full}`}

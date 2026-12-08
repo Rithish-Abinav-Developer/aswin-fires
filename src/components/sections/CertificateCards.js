@@ -7,13 +7,14 @@ import Button from "@/components/ui/Button";
 import { certificates } from "@/data/certificates";
 import styles from "./CertificateCards.module.css";
 
-/** PDF certificate cards: "View Certificate" (new tab) + "Preview" (modal iframe). */
-export default function CertificateCards({ dark }) {
+/** PDF certificate cards: "View Certificate" (new tab) + "Preview" (modal iframe). `limit` shows the first N. */
+export default function CertificateCards({ dark, limit }) {
+  const list = limit ? certificates.slice(0, limit) : certificates;
   const [preview, setPreview] = useState(null);
   return (
     <>
       <ul className={`${styles.grid} ${dark ? styles.dark : ""}`}>
-        {certificates.map((c, i) => (
+        {list.map((c, i) => (
           <li key={c.file} className={`card ${styles.card}`} data-aos="fade-up" data-aos-delay={Math.min((i % 4) * 100, 600)}>
             <div className={styles.top}>
               <span className={styles.icon}>

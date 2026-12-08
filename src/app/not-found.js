@@ -10,7 +10,6 @@ export default function NotFound() {
   return (
     <section className={`${styles.wrap} grain`}>
       <div className={`container ${styles.inner}`}>
-        <p className="eyebrow">Error 404</p>
         <h1 className="h1">
           This page has <span className="accent">left the building</span>.
         </h1>

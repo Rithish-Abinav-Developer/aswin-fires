@@ -63,13 +63,13 @@
 }
 .planNum {
   font-family: var(--font-head);
-  font-weight: 800;
+  font-weight: 500;
   font-size: 1rem;
   color: var(--w-55);
 }
 .planName {
   font-family: var(--font-head);
-  font-weight: 800;
+  font-weight: 500;
   font-size: clamp(1.9rem, 3.6vw, 3.2rem);
   overflow-wrap: anywhere;
   line-height: 1;

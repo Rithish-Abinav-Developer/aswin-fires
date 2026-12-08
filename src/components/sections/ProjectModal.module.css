@@ -14,7 +14,7 @@
 }
 .title {
   font-family: var(--font-head);
-  font-weight: 700;
+  font-weight: 500;
   font-size: clamp(1.6rem, 2.6vw, 2.4rem);
   line-height: 1.05;
   letter-spacing: -0.02em;
@@ -52,12 +52,13 @@
 }
 .storyHead {
   font-family: var(--font-head);
-  font-weight: 700;
+  font-weight: 500;
   font-size: 1.1rem;
   margin-bottom: 0.3rem;
 }
 .quote {
   font-family: var(--font-head);
+  font-weight: 500;
   font-size: 1.2rem;
   border-left: 3px solid var(--accent);
   padding-left: 1.25rem;
@@ -74,7 +75,7 @@
 }
 .ctaText {
   font-family: var(--font-head);
-  font-weight: 700;
+  font-weight: 500;
   font-size: 1.15rem;
 }
 

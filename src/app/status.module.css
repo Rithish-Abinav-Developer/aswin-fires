@@ -44,7 +44,7 @@
   right: -2vw;
   bottom: -0.15em;
   font-family: var(--font-head);
-  font-weight: 800;
+  font-weight: 500;
   font-size: clamp(6rem, 26vw, 26rem);
   line-height: 0.8;
   letter-spacing: -0.05em;

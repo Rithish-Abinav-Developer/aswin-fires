@@ -1,6 +1,9 @@
 .headingCta {
   margin-top: 0.5rem;
 }
+.certCta {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
 .split {
   display: flex;
   flex-wrap: wrap;

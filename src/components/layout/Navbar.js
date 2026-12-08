@@ -68,7 +68,7 @@ export default function Navbar() {
 
           <ul className={styles.links} onMouseLeave={scheduleClose}>
             {mainNav.map((item) => {
-              const active = isActive(pathname, item.href);
+              const active = [item.href, ...(item.also || [])].some((h) => isActive(pathname, h));
               if (!item.mega) {
                 return (
                   <li key={item.href}>
